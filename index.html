@@ -9,11 +9,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Italianno&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#302830;--deep:#211b22;--rose:#b77e91;--mauve:#866273;--pale:#ead8df;--cream:#f7f1eb;--gold:#c3a477;--white:#fffaf6}
+:root{--ink:#20352f;--deep:#092e29;--rose:#c66d70;--mauve:#527c6c;--pale:#f1d8c8;--cream:#fbf5ec;--gold:#d6b36a;--white:#fffdf8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300}a{color:inherit}.serif{font-family:'Cormorant Garamond',serif}.script{font-family:'Italianno',cursive}
-#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 42%,#53404b,#211b22 65%);display:grid;place-items:center;color:#f9eaf0;transition:opacity .9s,visibility .9s}
-#intro.hide{opacity:0;visibility:hidden}.intro-inner{text-align:center;padding:24px}.intro-kicker{font-size:9px;letter-spacing:.34em;color:#d4b3c0}.intro-script{font:clamp(56px,10vw,94px) Italianno;margin:18px 0 0;color:#f4dce5}.intro-line{width:1px;height:60px;background:var(--gold);margin:18px auto}
-.intro-enter,.music{border:1px solid #b99a9f;color:#f9edf1;background:transparent;padding:14px 25px;letter-spacing:.22em;font-size:9px;cursor:pointer}.intro-enter:hover,.music:hover{background:#b99a9f;color:#211b22}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;color:#fffaf0;background:linear-gradient(135deg,rgba(5,35,30,.94),rgba(9,53,43,.84) 48%,rgba(44,35,31,.92)),url('couple-hero.webp') center 35%/cover;transition:opacity .9s,visibility .9s}
+#intro:before,#intro:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(220,190,122,.42);inset:15px;border-radius:3px}
+#intro:after{inset:23px;border-color:rgba(255,245,220,.13)}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-inner{position:relative;z-index:1;width:min(920px,100%);padding:30px 22px;text-align:center}
+.intro-kicker{font-size:9px;letter-spacing:.34em;color:#e7d4a7;text-transform:uppercase}
+.cover-overline{font-size:9px;letter-spacing:.28em;color:#e7d4a7;text-transform:uppercase;margin-bottom:18px}
+.cover-profiles{display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,58px);margin:0 auto 20px}
+.cover-person{width:clamp(108px,24vw,178px);text-align:center}
+.cover-portrait{width:clamp(108px,24vw,178px);height:clamp(108px,24vw,178px);border-radius:50%;object-fit:cover;border:4px solid rgba(225,192,119,.95);box-shadow:0 0 0 7px rgba(255,255,255,.08),0 18px 48px rgba(0,0,0,.34)}
+.cover-portrait.groom-photo{object-position:36% 29%}
+.cover-portrait.bride-photo{object-position:65% 36%}
+.cover-person-name{font:italic 25px 'Cormorant Garamond';color:#fff4df;margin-top:12px}
+.cover-amp{font:italic clamp(34px,7vw,58px) 'Cormorant Garamond';color:#e6c77f;margin-top:-28px}
+.cover-title{font:clamp(48px,9vw,88px) Italianno;line-height:.9;color:#fff2d9;margin:14px 0 10px;text-shadow:0 4px 22px rgba(0,0,0,.25)}
+.cover-subtitle{font-size:9px;letter-spacing:.28em;color:#f1ddc0;text-transform:uppercase}
+.intro-line{width:76px;height:1px;background:var(--gold);margin:19px auto}
+.cover-date{font-size:10px;letter-spacing:.22em;color:#fff4e3;margin:0 auto 21px}
+.intro-enter,.music{border:1px solid #dfc27f;color:#fff8e9;background:rgba(8,42,35,.34);padding:14px 25px;letter-spacing:.22em;font-size:9px;cursor:pointer;transition:.25s}
+.intro-enter:hover,.music:hover{background:#dfc27f;color:#12382f}
+@media(max-width:520px){.intro-inner{padding:26px 18px}.cover-profiles{gap:14px;margin-bottom:17px}.cover-person{width:112px}.cover-portrait{width:112px;height:112px}.cover-person-name{font-size:22px}.cover-amp{font-size:34px;margin-top:-24px}.cover-title{font-size:58px}.cover-subtitle{font-size:8px;letter-spacing:.19em}.cover-date{font-size:9px;letter-spacing:.14em}}
 .hero{min-height:100svh;background:linear-gradient(180deg,rgba(25,20,27,.02) 20%,rgba(25,20,27,.18) 50%,rgba(25,20,27,.9) 100%),url('couple-hero.webp') center 38%/cover;display:flex;align-items:flex-end;justify-content:center;color:#fff;text-align:center;position:relative;padding:110px 22px 70px}
 .hero:after{content:'';position:absolute;inset:12px;border:1px solid rgba(255,255,255,.3);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:850px}.eyebrow,.tiny{font-size:9px;letter-spacing:.32em;text-transform:uppercase}
 .hero-verse{font:italic 20px 'Cormorant Garamond';margin:18px auto 24px}.typed-line{font:clamp(66px,13vw,132px) Italianno;min-height:1.02em;line-height:.9;margin:0;color:#fff0f5;text-shadow:0 0 6px #ffd6e5,0 0 18px #d38aa7,0 0 38px rgba(211,138,167,.75)}
@@ -58,7 +76,7 @@ footer{background:#1d181e;color:#d7c5cc;text-align:center;padding:46px 20px}foot
 </style>
 </head>
 <body>
-<div id="intro"><div class="intro-inner"><div class="intro-kicker">A CELEBRATION OF FAITH &amp; FOREVER</div><div class="intro-script">A beautiful beginning</div><div class="intro-line"></div><div class="intro-kicker">SUNDAY · 07 FEBRUARY 2027</div><button class="intro-enter" onclick="openInvite()">OPEN INVITATION</button></div></div>
+<div id="intro"><div class="intro-inner"><div class="cover-overline">A CELEBRATION OF LOVE · FAITH · FOREVER</div><div class="cover-profiles"><div class="cover-person"><img class="cover-portrait groom-photo" src="memory-01.jpg" alt="Groom Athul"><div class="cover-person-name">The Groom</div></div><div class="cover-amp">&amp;</div><div class="cover-person"><img class="cover-portrait bride-photo" src="memory-01.jpg" alt="Bride Linta"><div class="cover-person-name">The Bride</div></div></div><div class="cover-title">Athul &amp; Linta</div><div class="cover-subtitle">Together with their families</div><div class="intro-line"></div><div class="cover-date">BETROTHAL · 01 FEBRUARY 2027 &nbsp; | &nbsp; WEDDING · 07 FEBRUARY 2027</div><button class="intro-enter" onclick="openInvite()">✦ &nbsp; OPEN INVITATION &nbsp; ✦</button></div></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()" aria-label="Toggle background music">♫ MUSIC OFF</button>
 <audio id="song" src="wedding-song.mp3" preload="none" loop></audio>
 <header class="hero" id="home"><div class="hero-content"><div class="eyebrow">TOGETHER WITH THEIR FAMILIES</div><div class="hero-verse">“I have found the one whom my soul loves.”</div><h1 class="typed-line" aria-label="Athul and Linta"><span id="typed"></span><span class="cursor"></span></h1><div class="hero-date">SUNDAY · 07 FEBRUARY 2027 · PAVARATTY</div><div class="scroll">SCROLL TO DISCOVER ↓</div></div></header>
